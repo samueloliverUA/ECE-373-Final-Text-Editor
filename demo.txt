@@ -1,0 +1,32 @@
+# Document Editor - short live demo     type:  run demo.txt
+# ECE 373 - Jack Erdman and Sam Oliver
+
+# 1. Build the document (sections hold paragraphs and other sections)
+section add "Introduction"
+para add 1 "The quick brown fox jumps over the lazy dog."
+section add "Design"
+section add 2 "Patterns"
+para add 2.1 "We used Command, Composite, Strategy and Observer."
+outline
+
+# 2. Edit the text (every edit is a command)
+insert p1:4 "very "
+replace p1:40-44 "sleepy"
+show
+
+# 3. Undo and redo
+undo
+show
+redo
+
+# 4. Format, then view the markup
+format p1:4-14 bold on
+view markup
+show
+view plain
+
+# 5. Find and replace, then stats
+find "fox"
+replace-all "fox" "cat"
+show
+stats
